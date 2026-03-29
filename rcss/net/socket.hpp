@@ -23,6 +23,12 @@
 
 #include <memory>
 
+#ifdef __CYGWIN__
+// cygwin is not win32
+#elif defined(_WIN32) || defined(__WIN32__) || defined(WIN32)
+#include <winsock2.h>
+#endif
+
 #include <rcss/net/addr.hpp>
 
 namespace rcss {
@@ -31,11 +37,13 @@ namespace net {
 
 class Socket {
 public:
-// #ifdef HAVE_SOCKET
-//     typedef SOCKET SocketDesc;
-// #else
+#ifdef __CYGWIN__
     typedef int SocketDesc;
-//#endif
+#elif defined(_WIN32) || defined(__WIN32__) || defined(WIN32)
+    typedef SOCKET SocketDesc;
+#else
+    typedef int SocketDesc;
+#endif
 
     static const SocketDesc INVALIDSOCKET;
 

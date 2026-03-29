@@ -33,6 +33,10 @@ AC_PROG_MAKE_SET
 ##################################################
 AC_CHECK_LIB([m], [cos])
 dnl AC_CHECK_LIB(expat, XML_Parse)
+AC_CHECK_LIB([ws2_32], [socket],
+             [NET_LIBS="-lws2_32"],
+             [NET_LIBS=""])
+AC_SUBST([NET_LIBS])
 #AC_CHECK_LIB([z], [deflate])
 #AC_SUBST(GZ_LIBS)
 #AC_CHECK_LIB([z], [deflate],
@@ -52,7 +56,7 @@ AC_CHECK_HEADERS([arpa/inet.h fcntl.h])
 AC_CHECK_HEADERS([inttypes.h libintl.h libintl.h malloc.h netdb.h])
 AC_CHECK_HEADERS([netinet/in.h poll.h pwd.h stddef.h stdlib.h sys/param.h])
 AC_CHECK_HEADERS([sys/socket.h sys/time.h sys/types.h unistd.h])
-#AC_CHECK_HEADERS([winsock2.h])
+AC_CHECK_HEADERS([winsock2.h ws2tcpip.h])
 
 ##################################################
 # Checks for typedefs, structures, and compiler characteristics.

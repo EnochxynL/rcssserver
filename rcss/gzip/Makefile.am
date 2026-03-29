@@ -7,7 +7,7 @@ librcssgz_la_SOURCES= \
 	gzstream.hpp \
 	gzstream.cpp
 
-librcssgz_la_LDFLAGS = -version-info 1:0:0
+librcssgz_la_LDFLAGS = -version-info 1:0:0 -no-undefined
 #    1. Start with version information of `0:0:0' for each libtool library.
 #
 #    2. Update the version information only immediately before a public

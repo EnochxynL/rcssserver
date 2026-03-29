@@ -44,9 +44,8 @@
 // cygwin is not win32
 #elif defined(_WIN32) || defined(__WIN32__) || defined (WIN32)
 #define RCSS_WIN
-#ifdef HAVE_WINSOCK2_H
 #include <winsock2.h>
-#endif
+#include <ws2tcpip.h>
 #endif
 
 #include <iostream>

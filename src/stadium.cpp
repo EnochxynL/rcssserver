@@ -184,7 +184,9 @@ Stadium::init()
         int seed = ServerParam::instance().randomSeed();
         std::cout << "Using given Simulator Random Seed: " << seed << std::endl;
         srand( seed );
+#if ! defined(_WIN32) && ! defined(__WIN32__) && ! defined(WIN32)
         srandom( seed );
+#endif
         DefaultRNG::seed( seed );
     }
     else
@@ -193,7 +195,9 @@ Stadium::init()
         std::cout << "Simulator Random Seed: " << seed << std::endl;
         ServerParam::instance().setRandomSeed( seed );
         srand( seed );
+#if ! defined(_WIN32) && ! defined(__WIN32__) && ! defined(WIN32)
         srandom( seed );
+#endif
         DefaultRNG::seed( seed );
     }
 
@@ -420,6 +424,11 @@ Stadium::startTeam( const std::string & start )
         return 0;
     }
 
+#if defined(_WIN32) || defined(__WIN32__) || defined(WIN32)
+    std::cerr << "Auto-start team command is not supported on Windows build: "
+              << start << std::endl;
+    return 0;
+#else
     std::cout << "Starting \"/bin/sh -c "
               << start.c_str() << "\"\n";
 
@@ -447,6 +456,7 @@ Stadium::startTeam( const std::string & start )
     }
 
     return pid;
+#endif
 }
 
 bool
@@ -469,6 +479,10 @@ Stadium::teamConnected( const Side side )
 void
 Stadium::killTeams()
 {
+#if defined(_WIN32) || defined(__WIN32__) || defined(WIN32)
+    M_left_child = 0;
+    M_right_child = 0;
+#else
     if ( M_left_child > 0 )
     {
         kill( M_left_child, SIGINT );
@@ -482,6 +496,7 @@ Stadium::killTeams()
         std::cout << "Killing " << M_right_child << std::endl;
         sleep( 1 );
     }
+#endif
 }
 
 void

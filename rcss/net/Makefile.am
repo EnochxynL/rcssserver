@@ -9,7 +9,7 @@ librcssnet_la_SOURCES = \
 	tcpsocket.cpp
 
 #librcssnet_la_LDFLAGS = -version-info 1:1:0 -L../error
-librcssnet_la_LDFLAGS = -version-info 1:1:0
+librcssnet_la_LDFLAGS = -version-info 1:1:0 -no-undefined
 #    1. Start with version information of `0:0:0' for each libtool library.
 #
 #    2. Update the version information only immediately before a public
@@ -30,7 +30,7 @@ librcssnet_la_LDFLAGS = -version-info 1:1:0
 #       then set AGE to 0.
 
 #librcssnet_la_LIBADD = @NET_LIBS@ -lrcsserror
-librcssnet_la_LIBADD =
+librcssnet_la_LIBADD = @NET_LIBS@
 
 librcssnetincludedir = $(includedir)/rcss/net
 

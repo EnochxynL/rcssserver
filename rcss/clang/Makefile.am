@@ -24,7 +24,7 @@ librcssclangparser_la_SOURCES = \
 	region.cpp \
 	rule.cpp
 
-librcssclangparser_la_LDFLAGS = -version-info 18:0:0
+librcssclangparser_la_LDFLAGS = -version-info 18:0:0 -no-undefined
 #    Changed from 2.0.0 to 3.0.1 at 9.3.5 for addition of buildCondList
 #
 #    1. Start with version information of `0:0:0' for each libtool library.
@@ -80,7 +80,7 @@ BUILT_SOURCES = \
 	coach_lang_parser.hpp \
 	coach_lang_tok.cpp
 
-AM_CPPFLAGS = -I$(top_srcdir)
+AM_CPPFLAGS = -I$(top_srcdir) -I/usr/include
 AM_CFLAGS = -W -Wall
 AM_CXXFLAGS = -W -Wall
 AM_LD_FLAGS =

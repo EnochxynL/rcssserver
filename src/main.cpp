@@ -65,12 +65,19 @@ main( int argc, char *argv[] )
         return 1;
     }
 
+    bool sig_ok = true;
+#if defined(_WIN32) || defined(__WIN32__) || defined(WIN32)
+    sig_ok = ( std::signal( SIGINT, &sigHandle ) != SIG_ERR
+               && std::signal( SIGTERM, &sigHandle ) != SIG_ERR );
+#else
     struct sigaction sig_action;
     sig_action.sa_handler = &sigHandle;
     sig_action.sa_flags = 0;
-    if ( sigaction( SIGINT, &sig_action, nullptr ) != 0
-         || sigaction( SIGTERM, &sig_action, nullptr ) != 0
-         || sigaction( SIGHUP, &sig_action, nullptr ) != 0 )
+    sig_ok = ( sigaction( SIGINT, &sig_action, nullptr ) == 0
+               && sigaction( SIGTERM, &sig_action, nullptr ) == 0
+               && sigaction( SIGHUP, &sig_action, nullptr ) == 0 );
+#endif
+    if ( ! sig_ok )
     {
         std::cerr << __FILE__ << ": " << __LINE__
                   << ": could not set signal handler: "

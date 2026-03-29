@@ -33,8 +33,9 @@
 #include <netinet/in.h>
 #endif
 
-#ifdef HAVE_WINSOCK2_H
+#if defined(_WIN32) || defined(__WIN32__) || defined (WIN32)
 #include <winsock2.h>
+#include <ws2tcpip.h>
 #endif
 
 #include <iostream>
@@ -72,7 +73,7 @@ UDPSocket::doOpen( SocketDesc & fd )
 {
     close();
     fd = ::socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP );
-    return fd >= 0;
+    return fd != INVALIDSOCKET;
 }
 
 }

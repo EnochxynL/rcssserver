@@ -205,7 +205,7 @@ rcssclient_LDADD = @RCSSCLIENT_LIBS@ \
 	$(BOOST_FILESYSTEM_LIB) $(BOOST_SYSTEM_LIB)
 
 
-AM_CPPFLAGS = -I$(top_srcdir)
+AM_CPPFLAGS = -I$(top_srcdir) -I/usr/include
 AM_CFLAGS = -W -Wall
 #AM_CXXFLAGS = -W -Wall -Woverloaded-virtual
 AM_CXXFLAGS = -W -Wall

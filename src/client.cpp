@@ -340,9 +340,12 @@ sig_exit_handle( int )
 int
 main ( int argc, char **argv )
 {
-    if ( std::signal( SIGINT, &sig_exit_handle) == SIG_ERR
-         || std::signal( SIGTERM, &sig_exit_handle ) == SIG_ERR
-         || std::signal( SIGHUP, &sig_exit_handle ) == SIG_ERR )
+    bool sig_ok = ( std::signal( SIGINT, &sig_exit_handle ) != SIG_ERR
+                    && std::signal( SIGTERM, &sig_exit_handle ) != SIG_ERR );
+#if ! defined(_WIN32) && ! defined(__WIN32__) && ! defined(WIN32)
+    sig_ok = sig_ok && ( std::signal( SIGHUP, &sig_exit_handle ) != SIG_ERR );
+#endif
+    if ( ! sig_ok )
     {
         std::cerr << __FILE__ << ": " << __LINE__
                   << ": could not set signal handler: "
