@@ -61,6 +61,34 @@
 #include <cctype>
 #include <cerrno>
 
+#ifdef _WIN32
+#ifdef HAVE_WINSOCK2_H
+#include <winsock2.h>
+#endif
+#endif
+
+namespace {
+
+inline bool socketWouldBlock()
+{
+#ifdef _WIN32
+    return WSAGetLastError() == WSAEWOULDBLOCK;
+#else
+    return errno == EWOULDBLOCK;
+#endif
+}
+
+inline std::string socketErrorString()
+{
+#ifdef _WIN32
+    return "WSA error " + std::to_string( WSAGetLastError() );
+#else
+    return std::strerror( errno );
+#endif
+}
+
+} // anonymous namespace
+
 
 Stadium::Stadium()
     : M_alive( true ),
@@ -2652,11 +2680,11 @@ Stadium::udp_recv_message()
                 }
             }
         }
-        else if ( errno != EWOULDBLOCK )
+        else if ( ! socketWouldBlock() )
         {
             std::cerr << __FILE__ << ": " << __LINE__
                       << ": Error recv'ing from socket: "
-                      << std::strerror( errno ) << std::endl;
+                      << socketErrorString() << std::endl;
         }
 
         if ( len < 0 )
@@ -2891,11 +2919,11 @@ Stadium::udp_recv_from_coach()
                 parseCoachInit( message, cli_addr );
             }
         }
-        else if ( errno != EWOULDBLOCK )
+        else if ( ! socketWouldBlock() )
         {
             std::cerr << __FILE__ << ": " << __LINE__
                       << ": Error recv'ing from socket: "
-                      << strerror( errno ) << std::endl;
+                      << socketErrorString() << std::endl;
         }
 
         if ( len < 0 )
@@ -2996,11 +3024,11 @@ Stadium::udp_recv_from_online_coach()
                 parseOnlineCoachInit( message, cli_addr );
             }
         }
-        else if ( errno != EWOULDBLOCK )
+        else if ( ! socketWouldBlock() )
         {
             std::cerr << __FILE__ << ": " << __LINE__
                       << ": Error recv'ing from socket: "
-                      << strerror( errno ) << std::endl;
+                      << socketErrorString() << std::endl;
         }
 
         if ( len < 0 )

@@ -18,7 +18,7 @@
  *                                                                         *
  ***************************************************************************/
 
-#ifndef HAVE_CONFIG_H
+#ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
 
@@ -51,7 +51,7 @@ Handler::Handler()
     err = WSAStartup( wVersionRequested, &M_WSAData );
     if ( err != 0 )
     {
-        m_valid = false;
+        M_valid = false;
         return;
     }
     if ( LOBYTE( M_WSAData.wVersion ) != 2

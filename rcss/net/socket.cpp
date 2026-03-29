@@ -21,6 +21,7 @@
 #endif
 
 #include "socket.hpp"
+#include "handler.hpp"
 
 #include <sys/types.h>
 
@@ -97,6 +98,13 @@ Socket::~Socket()
 bool
 Socket::open()
 {
+#ifdef RCSS_WIN
+    if ( ! Handler::instance().valid() )
+    {
+        return false;
+    }
+#endif
+
     SocketDesc s;
     if ( ! doOpen( s ) )
     {
