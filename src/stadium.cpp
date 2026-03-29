@@ -286,7 +286,7 @@ Stadium::init()
     if ( ! M_player_socket.bind( rcss::net::Addr( ServerParam::instance().playerPort() )  ) )
     {
         std::cerr << "Error initializing sockets: port=" << ServerParam::instance().playerPort()
-                  << ". " << strerror( errno ) << std::endl;
+                  << ". " << socketErrorString() << std::endl;
         disable();
         return false;
     }
@@ -294,7 +294,7 @@ Stadium::init()
     if ( ! M_offline_coach_socket.bind( rcss::net::Addr( ServerParam::instance().offlineCoachPort() ) ) )
     {
         std::cerr << "Error initializing sockets: port=" << ServerParam::instance().offlineCoachPort()
-                  << ". " << strerror( errno ) << std::endl;
+                  << ". " << socketErrorString() << std::endl;
         disable();
         return false;
     }
@@ -302,7 +302,7 @@ Stadium::init()
     if ( ! M_online_coach_socket.bind( rcss::net::Addr( ServerParam::instance().onlineCoachPort() ) ) )
     {
         std::cerr << "Error initializing sockets: port=" << ServerParam::instance().onlineCoachPort()
-                  << ". " << strerror( errno ) << std::endl;
+                  << ". " << socketErrorString() << std::endl;
         disable();
         return false;
     }
@@ -312,7 +312,7 @@ Stadium::init()
          || M_online_coach_socket.setNonBlocking() == -1 )
     {
         std::cerr << "Error setting sockets non-blocking: "
-                  << strerror( errno ) << std::endl;
+                  << socketErrorString() << std::endl;
         disable();
         return false;
     }
